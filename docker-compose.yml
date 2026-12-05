@@ -1,5 +1,3 @@
-version: '3.4'
-
 services:
   catalog.db:
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -38,6 +36,32 @@ services:
     depends_on:
       - basket.db
 
+  order.db:
+    image: postgres:17-alpine
+    container_name: order_postgres
+    environment:
+      POSTGRES_DB: OrderDb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "Sifre38901!"
+    ports:
+      - "5432:5432"
+
+  order.api:
+    container_name: ecommerce-order.api
+    build:
+      context: .
+      dockerfile: src/services/OrderService/OrderService.API/Dockerfile
+      args:
+        BUILD_CONFIGURATION: Debug
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Host=order.db;Port=5432;Database=OrderDb;Username=postgres;Password=Sifre38901!"
+      BasketService__BaseUrl: "http://basket.api:8080"
+    ports:
+      - "5001:8080"
+    depends_on:
+      - order.db
+
   api.gateway:
     container_name: ecommerce-api.gateway
     build:
@@ -50,3 +74,4 @@ services:
     depends_on:
       - catalog.api
       - basket.api
+      - order.api

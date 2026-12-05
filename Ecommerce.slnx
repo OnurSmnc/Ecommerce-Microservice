@@ -20,6 +20,13 @@
     <Project Path="src/services/CatalogService/CatalogService.Domain/CatalogService.Domain.csproj" />
     <Project Path="src/services/CatalogService/CatalogService.Infrastructure/CatalogService.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/src/services/OrderService/">
+    <Project Path="src/services/OrderService/OrderService.Application/OrderService.Application.csproj" Id="a383c209-ae5c-4e2a-b7e0-7e24f205c1f8" />
+    <Project Path="src/services/OrderService/OrderService.Domain/OrderService.Domain.csproj" Id="9f2ddb49-b207-43ca-ab04-9ae2506bf1fe" />
+    <Project Path="src/services/OrderService/OrderService.Infrastructure/OrderService.Infrastructure.csproj" Id="7900bc66-0877-454a-83ba-e49de56724fe" />
+    <Project Path="src/services/OrderService/OrderService.Mapper/OrderService.Mapper.csproj" Id="1e957d20-983f-48a2-960a-501c39bdc67a" />
+    <Project Path="src/services/OrderService/OrderService.API/OrderService.API.csproj" Id="f143f6c1-8024-487e-a817-5adac7b034e8" />
+  </Folder>
   <Folder Name="/src/Shared/">
     <Project Path="src/shared/Shared.Common.csproj" />
   </Folder>
